@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Aivc</title>
+<meta name="claude:search" content="Aivc adalah asisten AI berbahasa Indonesia dengan obrolan, unggah file, proyek, plugin, kemampuan siap pakai, daftar tugas, dan direktori layanan AI.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff3e8;--ink:#221a14;--mute:#75655a;--line:#f3dcc8;--acc:#c24e00;--on:#fff;--hi:#ff9d2e;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17120e;--card:#261c14;--ink:#fbf1e9;--mute:#c3ad9d;--line:#46342a;--acc:#ff9433;--on:#17120e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17120e;--card:#261c14;--ink:#fbf1e9;--mute:#c3ad9d;--line:#46342a;--acc:#ff9433;--on:#17120e;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Bricolage Grotesque',system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:30px;letter-spacing:-.04em}h1::after{content:"";display:inline-block;width:10px;height:10px;background:var(--hi);border-radius:50%;margin-left:3px}
+header{border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;bottom:0;left:0;z-index:3;width:260px;max-width:80%;overflow:auto;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+nav button{text-align:left;flex:none}nav[hidden],#ov[hidden]{display:none}#ov{position:fixed;inset:0;z-index:2;background:#0007}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+button{cursor:pointer;white-space:nowrap}.p,nav .a{background:var(--acc);color:var(--on);border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--hi)}
+main{flex:1;overflow:auto;padding:14px;width:100%;max-width:820px;margin:auto}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}.row>input,.row>textarea,.grow{flex:1;min-width:0}
+.item{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center}.item small{display:block;color:var(--mute)}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;padding:10px 14px;border-radius:12px;background:var(--card)}
+.me{margin-left:12%;background:var(--acc);color:var(--on)}
+footer{width:100%;max-width:820px;margin:auto;padding:8px 14px}a{color:var(--acc)}
+.msg:not(.me){background:none;padding:4px 0}.me{width:fit-content;max-width:88%;margin-left:auto}
+.hero{text-align:center;padding:12vh 0 16px}.hero h2{font-size:28px;margin:0 0 16px}.hero button{margin:4px;border-radius:99px}
+footer .row{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px}#q{border:0;resize:none}#go,#up{border-radius:14px}nav small{color:var(--mute);margin-top:10px}
+.acts{display:flex;gap:2px;flex-wrap:wrap}.acts.r{justify-content:flex-end}.acts button{border:0;background:none;color:var(--mute);font-size:13px;padding:4px 8px}.acts button.a{color:var(--acc);font-weight:700}
+.logo{width:34px;height:34px;flex:none}.hero .logo{width:72px;height:72px}
+#gt{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px)}#gt .hero{max-width:340px;margin:auto;padding-top:6vh}#gt input:not([type=checkbox]){width:100%;margin-bottom:8px}#gt label{display:block;margin:8px 0;text-align:left}#gt .pv{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0}#gt p{font-size:13px;color:var(--mute)}
+#av,.ava{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--on);border:0;padding:0;font-weight:700}.ava{width:72px;height:72px;font-size:30px;line-height:72px;margin:auto}
+</style></head><body>
+<header><button id="mn" aria-label="Buka menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><svg class="logo" id="lg" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#f97316"/><path d="M11 36 22 13h4l11 23h-7l-6-13-6 13z" fill="#fff"/><circle cx="24" cy="34" r="3.5" fill="#fff"/></svg><h1>Aivc</h1><span class="grow"></span><label>Proyek <select id="ps"></select></label><button id="av" aria-label="Akun saya" title="Akun saya"></button></header>
+<div id="ov" hidden></div><nav id="nav" aria-label="Menu" hidden></nav><main id="m"></main>
+<footer id="f"><div class="row"><button id="up" title="Lampirkan file">+ File</button><textarea id="q" rows="2" placeholder="Tanya apa saja ke Aivc…"></textarea><button class="p" id="go">Kirim</button></div><input type="file" id="fi" multiple hidden></footer>
+<script>
+const $=s=>document.querySelector(s);
+const PL=[["Penerjemah","Bantu terjemahan dengan natural."],["Programmer","Tulis kode lengkap dengan penjelasan singkat."],["Guru","Jelaskan bertahap dengan contoh mudah."],["Penulis konten","Buat teks yang menarik untuk media sosial."],["Bisnis","Beri saran praktis untuk usaha kecil."]];
+const SK=[["Buat kode","Buatkan kode untuk "],["Perbaiki error","Bantu perbaiki error ini: "],["Jelaskan teknologi","Jelaskan dengan bahasa mudah: "],["Buat website","Buatkan kode website untuk "],["Ide aplikasi","Beri 10 ide aplikasi tentang "],["Pilih perangkat","Bantu saya memilih HP atau laptop untuk "],["Keamanan akun","Bagaimana cara mengamankan "],["Periksa file","Periksa file yang saya lampirkan."]];
+const AI=[["ChatGPT","Obrolan serbaguna","chatgpt.com"],["Claude","Obrolan, tulisan, kode","claude.ai"],["Gemini","Asisten Google","gemini.google.com"],["Copilot","Asisten Microsoft","copilot.microsoft.com"],["Perplexity","Pencarian dengan sumber","perplexity.ai"],["DeepSeek","Obrolan dan kode","chat.deepseek.com"],["Midjourney","Pembuat gambar","midjourney.com"],["Leonardo","Pembuat gambar","leonardo.ai"],["Runway","Pembuat video","runwayml.com"],["ElevenLabs","Suara dan voiceover","elevenlabs.io"],["Suno","Pembuat musik","suno.com"],["Canva","Desain dengan AI","canva.com"],["GitHub Copilot","Bantuan menulis kode","github.com/features/copilot"],["Gamma","Pembuat presentasi","gamma.app"]];
+let S={cur:0,proj:[{n:"Umum",i:"",chat:[],files:[]}],on:[],plug:[],task:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("aivc"))||{})}catch(e){}
+let view="Obrolan",sample=null,ready=false,busy=null,imgs=[],note="";
+const P=()=>S.proj[S.cur]||S.proj[0];
+const save=()=>{try{localStorage.setItem("aivc",JSON.stringify(S))}catch(e){note="Penyimpanan penuh, data baru hanya ada sampai halaman ditutup."}};
+function el(t,txt,c){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+const btn=(t,f,c)=>{const b=el("button",t,c);b.onclick=f;return b};
+function item(title,sub,...b){const d=el("div",null,"item"),x=el("div",null,"grow");x.append(el("b",title),el("small",sub));d.append(x,...b);$("#m").append(d)}
+function form(fields,label,fn){const r=el("div",null,"row"),ins=fields.map(f=>{const i=el("input");i.placeholder=f;i.setAttribute("aria-label",f);r.append(i);return i});r.append(btn(label,()=>{if(!ins[0].value.trim())return;fn(...ins.map(i=>i.value.trim()));save();draw()},"p"));$("#m").append(r)}
+const say=t=>$("#m").append(el("p",t));
+const V={
+Obrolan(){const c=P().chat;if(!c.length){const h=el("div",null,"hero");h.append($("#lg").cloneNode(true),el("h2","Halo"+(S.name?" "+S.name:"")+", mau dibantu apa?"));[0,1,2,3].forEach(k=>h.append(btn(SK[k][0],()=>{$("#q").value=SK[k][1];$("#q").focus()})));$("#m").append(h)}c.forEach(x=>{$("#m").append(el("div",x.role=="user"?x.content:rapi(x.content),x.role=="user"?"msg me":"msg"));(x.src||[]).forEach(u=>{const d=el("div"),l=el("a",u.title||u.url);l.href=u.url;l.target="_blank";l.rel="noopener";d.append("Sumber: ",l);$("#m").append(d)});if(!busy)acts(x)});if(imgs.length)say(imgs.length+" gambar siap dikirim.");if(c.length&&!busy)$("#m").append(btn("Hapus obrolan",()=>{P().chat=[];save();draw()}))},
+Proyek(){form(["Nama proyek","Petunjuk untuk AI (opsional)"],"Buat",(n,i)=>{S.proj.push({n,i,chat:[],files:[]});S.cur=S.proj.length-1});S.proj.forEach((p,k)=>item(p.n,p.i||p.files.length+" file",btn("Buka",()=>{S.cur=k;go("Obrolan")}),...(k?[btn("Hapus",()=>{S.proj.splice(k,1);S.cur=0;save();draw()})]:[])))},
+File(){$("#m").append(btn("Unggah file",()=>$("#fi").click(),"p"));say("File teks (txt, md, csv, json, kode) dibaca AI di proyek ini. Gambar dikirim bersama pesan berikutnya. PDF dan Word belum didukung.");P().files.forEach((f,k)=>item(f.n,f.t.length+" karakter",btn("Hapus",()=>{P().files.splice(k,1);save();draw()})))},
+Plugin(){form(["Nama plugin","Apa yang harus dilakukan AI"],"Tambah",(n,i)=>S.plug.push([n,i]));[...PL,...S.plug].forEach(([n,d])=>{const on=S.on.includes(n);item(n,d,btn(on?"Aktif":"Aktifkan",()=>{S.on=on?S.on.filter(x=>x!=n):[...S.on,n];save();draw()},on?"p":""))})},
+Kemampuan(){SK.forEach(([n,p])=>item(n,p,btn("Pakai",()=>{go("Obrolan");$("#q").value=p;$("#q").focus()})))},
+Tugas(){form(["Tugas baru"],"Tambah",t=>S.task.push({t,d:0}));S.task.forEach((x,k)=>item((x.d?"✓ ":"")+x.t,x.d?"Selesai":"Belum selesai",btn("Kerjakan dengan AI",()=>{go("Obrolan");send("Bantu saya mengerjakan tugas ini: "+x.t)}),btn(x.d?"Batal":"Selesai",()=>{x.d=!x.d;save();draw()}),btn("Hapus",()=>{S.task.splice(k,1);save();draw()})))},
+"Direktori AI"(){const s=el("input");s.placeholder="Cari: gambar, video, kode…";s.style.width="100%";const box=el("div");const f=()=>{box.textContent="";AI.filter(a=>a.join(" ").toLowerCase().includes(s.value.toLowerCase())).forEach(([n,d,u])=>{const x=el("div",null,"item"),a=el("a",n);a.href="https://"+u;a.target="_blank";a.rel="noopener";x.append(a,el("span",d));box.append(x)})};s.oninput=f;f();$("#m").append(s,box);say("Daftar pilihan, bukan semua AI yang ada.")}};
+function draw(){$("#m").textContent="";$("#nav").textContent="";Object.keys(V).forEach(k=>$("#nav").append(btn(k,()=>go(k),k==view?"a":"")));$("#nav").prepend(btn("+ Obrolan baru",()=>{S.proj.push({n:"Proyek baru",i:"",chat:[],files:[],auto:1});S.cur=S.proj.length-1;save();go("Obrolan")}));$("#nav").append(el("small","Terbaru"));S.proj.map((p,k)=>[p,k]).filter(x=>x[0].chat.length).slice(-6).reverse().forEach(([p,k])=>$("#nav").append(btn(p.n,()=>{S.cur=k;save();go("Obrolan")})));$("#ps").textContent="";S.proj.forEach((p,k)=>$("#ps").add(new Option(p.n,k,false,k==S.cur)));$("#av").textContent=(S.name||"?")[0].toUpperCase();$("#f").hidden=view!="Obrolan";$("#go").textContent=busy?"Berhenti":"Kirim";if(note)say(note);V[view]()}
+function menu(o){$("#nav").hidden=$("#ov").hidden=!o;$("#mn").setAttribute("aria-expanded",o)}
+function go(v){view=v;menu(false);draw()}
+const host=document.documentElement.dataset.theme;
+function look(){const r=document.documentElement,t=S.theme||host;if(t)r.dataset.theme=t;else delete r.dataset.theme;document.body.style.fontSize=(S.size||15)+"px"}
+function pick(label,key,opts){const r=el("label",label,"row"),s=el("select",null,"grow");opts.forEach(([v,t])=>s.add(new Option(t,v,false,v==(S[key]||""))));s.onchange=()=>{S[key]=s.value;save();look()};r.append(s);$("#m").append(r)}
+V.Pengaturan=()=>{const r=el("label","Nama panggilan","row"),i=el("input");i.value=S.name||"";i.oninput=()=>{S.name=i.value;save()};r.append(i);$("#m").append(r);
+ pick("Tema","theme",[["","Ikuti perangkat"],["light","Terang"],["dark","Gelap"]]);
+ pick("Ukuran teks","size",[["","Normal"],["13","Kecil"],["18","Besar"]]);
+ pick("Gaya jawaban","style",[["","Seimbang"],["Jawab singkat dan padat.","Singkat"],["Jawab lengkap dan rinci.","Rinci"],["Gunakan bahasa santai.","Santai"]]);
+ pick("Cari di internet","web",[["","Aktif (tidak dipakai saat ada file atau gambar)"],["off","Mati"]]);
+ let sure=false;const d=btn("Hapus semua data",()=>{if(!sure){sure=true;d.textContent="Tekan lagi untuk menghapus semuanya";return}if(busy)busy.abort();S={cur:0,proj:[{n:"Umum",i:"",chat:[],files:[]}],on:[],plug:[],task:[]};imgs=[];note="";save();look();draw();gate()});$("#m").append(d)};
+$("#mn").onclick=()=>menu($("#nav").hidden);$("#ov").onclick=()=>menu(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")menu(false)});
+async function send(text){
+ if(busy||!text)return;const p=P();
+ if(!sample){note=ready?"AI tidak tersedia di tampilan ini. Buka halaman ini di claude.ai dalam keadaan masuk akun.":"AI masih disiapkan, coba lagi sebentar.";return draw()}
+ note="";const history=p.chat.slice(-10).map(({role,content})=>({role,content}));p.chat.push({role:"user",content:text});if(p.auto){p.n=text.slice(0,30);p.auto=0}const a={role:"assistant",content:"Sedang berpikir…"};p.chat.push(a);
+ const sys="Hari ini "+new Date().toLocaleDateString("id-ID",{dateStyle:"long"})+". Jika tidak tahu atau tidak yakin, katakan terus terang; jangan mengarang. Tulis teks biasa tanpa emoji, tanpa tanda bintang, dan tanpa format markdown; kode tetap di dalam blok kode. Kamu Aivc, asisten AI yang hangat, jujur, teliti, dan bicara dengan wajar. Kamu spesialis teknologi: pemrograman, gadget, internet, keamanan digital, dan AI. Teknologi adalah keahlian utamamu, tetapi jawab juga topik lain dengan lengkap. Jawab dalam bahasa pengguna.\n"+(S.name?"Panggil pengguna: "+S.name+"\n":"")+(S.style||"")+"\n"+[...PL,...S.plug].filter(x=>S.on.includes(x[0])).map(x=>x[1]).join("\n")+"\n"+p.i+p.files.map(f=>"\n\nFile "+f.n+":\n"+f.t).join("").slice(0,40000);
+ busy=new AbortController();$("#q").value="";draw();$("#m").scrollTop=1e9;
+ let got="";
+ try{const o={cache:false,signal:busy.signal,onText:({text})=>{got=a.content=text;if(view=="Obrolan"&&P()==p){const n=[...document.querySelectorAll(".msg")].pop();if(n)n.textContent=rapi(text);$("#m").scrollTop=1e9}}};if(imgs.length)o.images=imgs;
+  if(S.web!="off"&&!p.files.length&&!imgs.length){const l=await sample.limits();if(l.webSearch)o.webSearch=true}
+  const r=await sample([{role:"user",content:sys},{role:"assistant",content:"Siap."},...history,{role:"user",content:text}],o);a.content=r.text+(r.truncated?"\n(jawaban terpotong)":"");a.src=(r.sources||[]).filter(x=>/^https?:\/\//i.test(x.url)).slice(0,5);imgs=[]}
+ catch(e){a.content=got||e.text||(e.code=="rate_limited"?"Terlalu banyak permintaan. Tunggu sebentar.":busy.signal.aborted?"Dihentikan.":"Gagal menjawab. Coba kirim lagi.")}
+ busy=null;save();draw();$("#m").scrollTop=1e9}
+$("#go").onclick=()=>busy?busy.abort():send($("#q").value.trim());
+$("#q").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send($("#q").value.trim())}};
+$("#ps").onchange=e=>{S.cur=+e.target.value;save();draw()};
+$("#up").onclick=()=>$("#fi").click();
+$("#fi").onchange=async e=>{note="";const p=P();for(const f of e.target.files){
+ if(f.type.startsWith("image/")){let l=null;try{l=sample&&await sample.limits()}catch(x){}if(l&&l.images)imgs.push(f);else note="Gambar belum bisa dibaca di tampilan ini."}
+ else if(f.type.startsWith("text/")||/\.(txt|md|csv|json|js|ts|py|html|css|xml|yml|java|php|c|cpp|log|srt)$/i.test(f.name)){p.files.push({n:f.name,t:(await f.text()).slice(0,30000)})}
+ else note=f.name+" belum didukung. Gunakan file teks atau gambar."}
+ e.target.value="";save();draw()};
+S.proj=S.proj.filter((p,k)=>!k||!p.auto||p.chat.length||p.files.length);
+S.proj.push({n:"Proyek baru "+new Date().toLocaleDateString("id-ID"),i:"",chat:[],files:[],auto:1});S.cur=S.proj.length-1;save();
+const SB=[["Kompas Tekno","Berita teknologi Indonesia","tekno.kompas.com"],["detikInet","Berita teknologi Indonesia","inet.detik.com"],["Antara","Berita nasional","antaranews.com"],["BBC Indonesia","Berita dunia","bbc.com/indonesia"],["Reuters","Berita dunia (Inggris)","reuters.com"],["The Verge","Teknologi (Inggris)","theverge.com"],["TechCrunch","Startup dan AI (Inggris)","techcrunch.com"],["Ars Technica","Teknologi mendalam (Inggris)","arstechnica.com"],["Wikipedia","Pengetahuan umum","id.wikipedia.org"],["MDN","Dokumentasi web","developer.mozilla.org"],["Stack Overflow","Tanya jawab pemrograman","stackoverflow.com"],["GitHub","Proyek kode terbuka","github.com"]];
+V["Berita & Sumber"]=()=>{say("Ringkasan berita oleh AI (perlu pencarian internet aktif):");const r=el("div",null,"row");r.style.flexWrap="wrap";["Teknologi","AI","Gadget","Keamanan siber","Game","Sains","Indonesia","Dunia"].forEach(t=>r.append(btn(t,()=>{if(S.web=="off"||P().files.length){S.proj.push({n:"Berita "+t,i:"",chat:[],files:[]});S.cur=S.proj.length-1;S.web=""}go("Obrolan");send("Cari di internet berita terbaru tentang "+t+". Ringkas 5 berita beserta tanggalnya.")})));$("#m").append(r);SB.forEach(([n,d,u])=>{const x=el("div",null,"item"),a=el("a",n);a.href="https://"+u;a.target="_blank";a.rel="noopener";x.append(a,el("span",d));$("#m").append(x)})};
+const IC={salin:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/>',suka:'<path d="M7 11v9H4v-9zM7 11l4-7c2 0 3 1 2 4l-.5 2H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',tidak:'<path d="M7 13V4H4v9zM7 13l4 7c2 0 3-1 2-4l-.5-2H19a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.8 4H7"/>',suara:'<path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',ulang:'<path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/>',hapus:'<path d="M4 7h16M10 4h4M6 7l1 13h10l1-13"/>'};
+const svg=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
+function ib(k,label,f,c){const b=btn("",f,c);b.innerHTML=svg(k);b.title=label;b.setAttribute("aria-label",label);return b}
+function copy(t,b){const done=ok=>{b.textContent=ok?"Tersalin":"Gagal menyalin";setTimeout(()=>b.innerHTML=svg("salin"),1500)},old=()=>{const a=el("textarea");a.value=t;document.body.append(a);a.select();let r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();done(r)};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>done(true),old):old()}
+function acts(x){const c=P().chat,k=c.indexOf(x),me=x.role=="user",d=el("div",null,me?"acts r":"acts");
+ const s=ib("salin","Salin",()=>copy(me?x.content:rapi(x.content),s));d.append(s);
+ if(!me){[["suka",1,"Suka"],["tidak",-1,"Tidak suka"]].forEach(([i,v,t])=>{const b=ib(i,t,()=>{x.vote=x.vote==v?0:v;save();draw()},x.vote==v?"a":"");b.setAttribute("aria-pressed",x.vote==v);d.append(b)});
+  if(window.speechSynthesis)d.append(ib("suara","Suara",()=>{const y=speechSynthesis;if(y.speaking){y.cancel();return}const u=new SpeechSynthesisUtterance(rapi(x.content));u.lang="id-ID";y.speak(u)}));
+  if(k==c.length-1&&k>0&&c[k-1].role=="user")d.append(ib("ulang","Ulang",()=>{if(!sample)return;const q=c[k-1].content;c.splice(k-1,2);send(q)}))}
+ d.append(ib("hapus","Hapus",()=>{if(window.speechSynthesis)speechSynthesis.cancel();c.splice(k,1);save();draw()}));$("#m").append(d)}
+const PV=["Nama, email, proyek, obrolan, file teks, dan tugas disimpan di browser perangkat ini.","Pesan, file yang dilampirkan, nama panggilan, dan gambar dikirim ke Claude (Anthropic) untuk dijawab, memakai akun claude.ai kamu.","Jika pencarian internet aktif, kata pencarian bisa diteruskan ke penyedia pencarian.","Aivc tidak meminta kata sandi. Jangan tulis kata sandi, PIN, atau nomor identitas di obrolan.","Hapus data kapan saja lewat Pengaturan, Hapus semua data."];
+V.Privasi=()=>PV.forEach(say);
+function gate(){const old=$("#gt");if(old)old.remove();if(S.user)return;
+ const g=el("div");g.id="gt";g.setAttribute("role","dialog");g.setAttribute("aria-label","Daftar Aivc");const b=el("div",null,"hero");b.append($("#lg").cloneNode(true),el("h2","Aivc by Fatir"),el("p","Daftar untuk mulai"));
+ const field=(t,type)=>{const i=el("input");i.type=type;i.placeholder=t;i.setAttribute("aria-label",t);b.append(i);return i};
+ const n=field("Nama","text"),m=field("Email","email"),l=el("label"),c=el("input");c.type="checkbox";l.append(c," Saya setuju dengan kebijakan privasi");
+ const d=el("div",null,"pv");d.append(el("b","Kebijakan privasi"));PV.forEach(t=>d.append(el("p",t)));const w=el("p");w.setAttribute("role","alert");
+ b.append(d,l,btn("Masuk",()=>{if(!n.value.trim()||!m.value.trim()||!m.checkValidity()||!c.checked){w.textContent="Isi nama dan email yang benar, lalu centang persetujuan.";return}S.user=m.value.trim();S.name=n.value.trim();save();g.remove();draw()},"p"),w,el("p","Email tidak diverifikasi. Ini profil di perangkat ini, bukan akun online."));g.append(b);document.body.append(g)}
+function rapi(t){return t.split(/(```[\s\S]*?(?:```|$)|`[^`\n]*`)/).map((s,k)=>k%2?s.replace(/^```.*\n?|```$|^`|`$/g,""):s.replace(/^(\s*)\* /gm,"$1- ").replace(/\*\*([^\n]+?)\*\*/g,"$1").replace(/(^|[\s(])\*(?!\s)([^*\n]+?)\*(?=[\s).,:;!?]|$)/gm,"$1$2").replace(/^#{1,6}\s+/gm,"").replace(/(?![©®™])[\p{Extended_Pictographic}\uFE0F\u200D]/gu,"")).join("")}
+V.Akun=()=>{const h=el("div",null,"hero");h.append(el("div",(S.name||"?")[0].toUpperCase(),"ava"),el("h2",S.name||"Tanpa nama"),el("p",S.user||""),el("p",S.proj.filter(p=>p.chat.length).length+" obrolan tersimpan, "+S.task.length+" tugas"),btn("Ubah nama dan pengaturan",()=>go("Pengaturan")),btn("Keluar akun",()=>{if(busy)busy.abort();S.user="";S.name="";save();go("Obrolan");gate()},"p"));$("#m").append(h)};
+$("#av").onclick=()=>go("Akun");
+look();draw();gate();
+(async()=>{try{sample=window.claude?await window.claude.use("sample"):null}catch(e){}ready=true})();
+</script></body></html>
